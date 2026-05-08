@@ -197,6 +197,34 @@
     .menu-card.angka .card-btn { background: linear-gradient(135deg, var(--blue), var(--purple)); }
     .card-btn:hover { filter: brightness(1.1); transform: scale(1.04); color: white; }
 
+    /* Games section */
+    .games-section { position: relative; z-index: 10; padding: 0 20px 40px; }
+    .games-header { text-align: center; margin-bottom: 24px; }
+    .games-title { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--dark); margin-bottom: 6px; }
+    .games-sub { color: #888; font-weight: 700; font-size: 0.95rem; }
+    .games-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+    .game-card {
+      background: white; border-radius: 24px; width: clamp(200px, 30vw, 280px);
+      padding: 24px 20px; text-align: center; text-decoration: none; color: inherit;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.09); border: 3px solid transparent;
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s, border-color 0.25s;
+      display: block;
+    }
+    .game-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.14); }
+    .game-card.balon:hover { border-color: var(--blue); }
+    .game-card.kartu:hover { border-color: var(--purple); }
+    .game-card.tebak:hover { border-color: var(--orange); }
+    .game-card .card-emoji { font-size: 3.5rem; margin-bottom: 10px; }
+    .game-card .gc-title { font-family: 'Fredoka One', cursive; font-size: 1.4rem; margin-bottom: 6px; }
+    .game-card.balon .gc-title { color: var(--blue); }
+    .game-card.kartu .gc-title { color: var(--purple); }
+    .game-card.tebak .gc-title { color: var(--orange); }
+    .game-card .gc-desc { font-size: 0.85rem; color: #999; font-weight: 700; margin-bottom: 14px; line-height: 1.4; }
+    .game-card .gc-btn { color: white; padding: 9px 20px; border-radius: 30px; font-family: 'Fredoka One', cursive; font-size: 1rem; display: inline-block; }
+    .game-card.balon .gc-btn { background: linear-gradient(135deg, var(--blue), var(--purple)); }
+    .game-card.kartu .gc-btn { background: linear-gradient(135deg, var(--purple), var(--pink)); }
+    .game-card.tebak .gc-btn { background: linear-gradient(135deg, var(--orange), var(--yellow)); }
+
     /* Bottom wave decoration */
     .wave-footer {
       position: fixed;
@@ -232,16 +260,8 @@
 <!-- Animated bubbles background -->
 <div class="bg-bubbles" id="bubbles"></div>
 
-<!-- Floating decorative icons -->
-<div class="float-icons">
-  <span class="fi" style="left:5%;top:15%;animation-delay:0s;">🌟</span>
-  <span class="fi" style="left:90%;top:20%;animation-delay:1s;">🎈</span>
-  <span class="fi" style="left:8%;top:60%;animation-delay:2s;">🌈</span>
-  <span class="fi" style="left:88%;top:65%;animation-delay:3s;">🎉</span>
-  <span class="fi" style="left:50%;top:5%;animation-delay:1.5s;">⭐</span>
-  <span class="fi" style="left:20%;top:85%;animation-delay:0.5s;">🎊</span>
-  <span class="fi" style="left:75%;top:85%;animation-delay:2.5s;">🌻</span>
-</div>
+<!-- Floating decorative icons — rendered by JS below -->
+<div class="float-icons" id="floatIcons"></div>
 
 <!-- Header -->
 <header class="site-header">
@@ -300,6 +320,38 @@
 
 </section>
 
+<!-- GAMES SECTION -->
+<section class="games-section">
+  <div class="games-header">
+    <div class="games-title">🎮 Mini Games Seru!</div>
+    <div class="games-sub">Belajar sambil bermain — dijamin seru!</div>
+  </div>
+  <div class="games-grid">
+
+    <a href="game-balon.html" class="game-card balon">
+      <span class="card-emoji">🎈</span>
+      <div class="gc-title">Pop Balon!</div>
+      <div class="gc-desc">Tap balon huruf &amp; angka yang benar</div>
+      <span class="gc-btn">Main Sekarang →</span>
+    </a>
+
+    <a href="game-kartu.html" class="game-card kartu">
+      <span class="card-emoji">🃏</span>
+      <div class="gc-title">Kartu Cocokkan!</div>
+      <div class="gc-desc">Cocokkan huruf dengan gambarnya</div>
+      <span class="gc-btn">Main Sekarang →</span>
+    </a>
+
+    <a href="game-tebak.html" class="game-card tebak">
+      <span class="card-emoji">🧠</span>
+      <div class="gc-title">Tebak Cerdas!</div>
+      <div class="gc-desc">Quiz seru huruf, angka &amp; berhitung</div>
+      <span class="gc-btn">Main Sekarang →</span>
+    </a>
+
+  </div>
+</section>
+
 <!-- Bottom wave -->
 <svg class="wave-footer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 70">
   <path fill="#FFD93D" fill-opacity="0.3" d="M0,40 C360,80 1080,0 1440,40 L1440,70 L0,70 Z"/>
@@ -313,15 +365,25 @@ for (let i = 0; i < 18; i++) {
   const b = document.createElement('div');
   b.className = 'bubble';
   const size = Math.random() * 80 + 30;
-  b.style.cssText = `
-    width:${size}px; height:${size}px;
-    left:${Math.random()*100}%;
-    background:${bubbleColors[i % bubbleColors.length]};
-    animation-duration:${Math.random()*12+8}s;
-    animation-delay:${Math.random()*10}s;
-  `;
+  b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${bubbleColors[i%bubbleColors.length]};animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*10}s;`;
   container.appendChild(b);
 }
+
+// Generate floating icons (positions set via JS to avoid inline HTML styles)
+const FI_DATA = [
+  {e:'🌟',l:'5%',t:'15%',d:'0s'},{e:'🎈',l:'90%',t:'20%',d:'1s'},
+  {e:'🌈',l:'8%',t:'60%',d:'2s'},{e:'🎉',l:'88%',t:'65%',d:'3s'},
+  {e:'⭐',l:'50%',t:'5%',d:'1.5s'},{e:'🎊',l:'20%',t:'85%',d:'0.5s'},
+  {e:'🌻',l:'75%',t:'85%',d:'2.5s'}
+];
+const fiContainer = document.getElementById('floatIcons');
+FI_DATA.forEach(({e,l,t,d}) => {
+  const span = document.createElement('span');
+  span.className = 'fi';
+  span.textContent = e;
+  span.style.cssText = `left:${l};top:${t};animation-delay:${d};`;
+  fiContainer.appendChild(span);
+});
 </script>
 
 </body>

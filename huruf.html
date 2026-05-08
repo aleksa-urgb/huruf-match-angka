@@ -39,6 +39,84 @@
     }
     .hero-sub { font-size: 0.95rem; opacity: 0.9; margin-top: 4px; font-weight: 600; }
 
+    /* Challenge panel */
+    .challenge-panel {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .challenge-label {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: #aaa;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .challenge-letter {
+      font-family: 'Fredoka One', cursive;
+      font-size: 7rem;
+      color: var(--orange);
+      line-height: 1;
+      text-shadow: 4px 4px 0 rgba(255,107,53,0.2);
+      display: block;
+      margin: 0 auto;
+    }
+    .challenge-sub {
+      font-size: 0.9rem;
+      color: #888;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .result-area-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: #aaa;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .orange-title { color: var(--orange); }
+    .btn-next-ml { margin-left: auto; }
+
+    /* Score bar */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .score-item { text-align: center; }
+    .score-val { font-family: 'Fredoka One', cursive; font-size: 2rem; line-height: 1; }
+    .score-val.correct-val { color: var(--green); }
+    .score-val.wrong-val { color: var(--red); }
+    .score-val.total-val { color: var(--orange); }
+    .score-lbl { font-size: 0.75rem; color: #bbb; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Verdict */
+    .verdict-box {
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      text-align: center;
+      min-width: 150px;
+      transition: all 0.4s;
+      margin-top: 12px;
+    }
+    .verdict-box.neutral { background: #f5f5f5; color: #bbb; }
+    .verdict-box.correct { background: #d4edda; color: #27ae60; border: 3px solid #27ae60; }
+    .verdict-box.wrong   { background: #f8d7da; color: #e74c3c; border: 3px solid #e74c3c; }
+
     /* Main grid */
     .main-grid {
       display: grid;
@@ -258,7 +336,33 @@
 
   <!-- Info -->
   <div class="info-panel">
-    💡 <strong>Cara Pakai:</strong> Klik <strong>✏️ Mulai Menulis</strong> lalu tulis huruf di kotak kiri. Tekan <strong>🔊 Cek (Inggris)</strong> atau <strong>🔊 Cek (Indonesia)</strong> untuk dengarkan suaranya!
+    💡 <strong>Cara Pakai:</strong> Lihat huruf tantangan di atas, tulis huruf tersebut di canvas, lalu tekan <strong>✅ Cek Huruf!</strong> untuk tahu hasilnya!
+  </div>
+
+  <!-- Score bar -->
+  <div class="score-bar">
+    <div class="score-item">
+      <div class="score-val correct-val" id="scoreCorrect">0</div>
+      <div class="score-lbl">✅ Benar</div>
+    </div>
+    <div class="score-item">
+      <div class="score-val wrong-val" id="scoreWrong">0</div>
+      <div class="score-lbl">❌ Salah</div>
+    </div>
+    <div class="score-item">
+      <div class="score-val total-val" id="scoreTotal">0</div>
+      <div class="score-lbl">📊 Total</div>
+    </div>
+    <button class="fun-btn btn-next btn-next-ml" onclick="nextChallenge()" type="button">
+      <span class="btn-icon">🔀</span> Huruf Baru
+    </button>
+  </div>
+
+  <!-- Challenge letter -->
+  <div class="challenge-panel">
+    <div class="challenge-label">🎯 Tulis Huruf Ini:</div>
+    <span class="challenge-letter" id="challengeLtr">?</span>
+    <div class="challenge-sub" id="challengeSub">Klik "Huruf Baru" untuk mulai!</div>
   </div>
 
   <!-- Main canvas grid -->
@@ -268,22 +372,22 @@
       <div class="panel-label">✏️ Tulis Hurufmu di Sini</div>
       <canvas id="drawCanvas" width="280" height="280"></canvas>
       <div class="btn-group-row">
-        <button class="fun-btn btn-write" onclick="enableDrawing()">
+        <button class="fun-btn btn-write" onclick="enableDrawing()" type="button">
           <span class="btn-icon">✏️</span> Mulai Menulis
         </button>
         <label class="fun-btn btn-upload" for="imageInput">
-          <span class="btn-icon">📁</span> Upload Gambar
+          <span class="btn-icon">📁</span> Upload
         </label>
         <input type="file" id="imageInput" accept="image/*"/>
-        <button class="fun-btn btn-clear" onclick="clearCanvas()">
+        <button class="fun-btn btn-clear" onclick="clearCanvas()" type="button">
           <span class="btn-icon">🗑️</span> Hapus
         </button>
       </div>
       <div class="btn-group-row">
-        <button class="fun-btn btn-check-en" onclick="checkHuruf('en')">
-          <span class="btn-icon">🔊</span> Cek (Inggris)
+        <button class="fun-btn btn-check-en" onclick="checkHuruf('en')" type="button">
+          <span class="btn-icon">✅</span> Cek Huruf!
         </button>
-        <button class="fun-btn btn-check-id" onclick="checkHuruf('id')">
+        <button class="fun-btn btn-check-id" onclick="checkHuruf('id')" type="button">
           <span class="btn-icon">🎵</span> Cek (Indonesia)
         </button>
       </div>
@@ -306,11 +410,11 @@
 
   <!-- Result display -->
   <div class="result-area">
-    <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#aaa;margin-bottom:14px;">Hasil Pengenalan</div>
+    <div class="result-area-title">Hasil Pengenalan</div>
     <div class="result-display">
       <div class="result-box">
         <span class="result-letter" id="resultLetter">?</span>
-        <div class="result-sublabel">Huruf</div>
+        <div class="result-sublabel">Terdeteksi</div>
       </div>
       <div class="confidence-bar-wrap">
         <div class="confidence-label">Tingkat Keyakinan</div>
@@ -320,11 +424,12 @@
         <div class="confidence-val" id="confVal">–</div>
       </div>
     </div>
+    <div class="verdict-box neutral" id="verdictBox">Belum ada hasil</div>
   </div>
 
   <!-- Alphabet grid -->
   <div class="alphabet-section">
-    <div class="section-title" style="color:var(--orange);">
+    <div class="section-title orange-title">
       🔤 Klik Huruf untuk Dengarkan Suara!
     </div>
     <div class="alphabet-grid" id="alphabetGrid"></div>
@@ -336,6 +441,16 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
 <script>
+// ===== STATE =====
+const LETTERS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+const LETTER_NAMES_ID = {
+  A:'A',B:'Be',C:'Ce',D:'De',E:'E',F:'Ef',G:'Ge',H:'Ha',I:'I',J:'Je',
+  K:'Ka',L:'El',M:'Em',N:'En',O:'O',P:'Pe',Q:'Qi',R:'Er',S:'Es',T:'Te',
+  U:'U',V:'Ve',W:'We',X:'Eks',Y:'Ye',Z:'Zet'
+};
+let currentChallenge = null;
+let scoreCorrect = 0, scoreWrong = 0, scoreTotal = 0;
+
 // ===== CANVAS SETUP =====
 const drawCanvas = document.getElementById('drawCanvas');
 const resultCanvas = document.getElementById('resultCanvas');
@@ -346,13 +461,13 @@ let isDrawing = false, lastX = 0, lastY = 0;
 let touchInProgress = false, lastTouchX = 0, lastTouchY = 0;
 let model;
 let drawingEnabled = false;
-
-const LETTERS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+let hasDrawn = false;
 
 // Init canvas black
 function initCanvas() {
   ctxDraw.fillStyle = '#000000';
   ctxDraw.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+  hasDrawn = false;
 }
 initCanvas();
 
@@ -408,6 +523,7 @@ function drawLine(x1, y1, x2, y2) {
   ctxDraw.moveTo(x1, y1);
   ctxDraw.lineTo(x2, y2);
   ctxDraw.stroke();
+  hasDrawn = true;
 }
 
 function drawDot(x, y) {
@@ -415,6 +531,7 @@ function drawDot(x, y) {
   ctxDraw.beginPath();
   ctxDraw.arc(x, y, STROKE_WIDTH / 2, 0, Math.PI * 2);
   ctxDraw.fill();
+  hasDrawn = true;
 }
 
 function startDrawing(e) {
@@ -460,12 +577,33 @@ function clearCanvas() {
   document.getElementById('resultLetter').textContent = '?';
   document.getElementById('confFill').style.width = '0%';
   document.getElementById('confVal').textContent = '–';
-  // Clear result canvas
+  setVerdict('neutral', 'Belum ada hasil');
   ctxResult.clearRect(0, 0, resultCanvas.width, resultCanvas.height);
   ctxResult.fillStyle = '#fff9f0';
   ctxResult.fillRect(0, 0, resultCanvas.width, resultCanvas.height);
   document.querySelectorAll('.alpha-chip').forEach(c => c.classList.remove('active'));
   showToast('🗑️ Canvas dibersihkan!', 'info');
+}
+
+function setVerdict(type, msg) {
+  const box = document.getElementById('verdictBox');
+  box.className = 'verdict-box ' + type;
+  box.textContent = msg;
+}
+
+// ===== CHALLENGE =====
+function nextChallenge() {
+  const letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+  currentChallenge = letter;
+  document.getElementById('challengeLtr').textContent = letter;
+  document.getElementById('challengeSub').textContent =
+    '"' + LETTER_NAMES_ID[letter] + '" — Tulis huruf ini!';
+  setVerdict('neutral', 'Belum ada hasil');
+  document.getElementById('resultLetter').textContent = '?';
+  document.getElementById('confFill').style.width = '0%';
+  document.getElementById('confVal').textContent = '–';
+  clearCanvas();
+  enableDrawing();
 }
 
 // Image upload — fit while preserving aspect ratio, auto-invert if dark-on-light
@@ -530,11 +668,12 @@ function preprocessCanvas(canvas) {
   // grayscale + threshold (white stroke = 1, dark bg = 0)
   const bin = new Float32Array(w * h);
   let minX = w, minY = h, maxX = -1, maxY = -1;
+  // Threshold lebih rendah (40) agar stroke tepi Q, Y, Z tidak hilang
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4;
       const lum = (src[i] + src[i+1] + src[i+2]) / 3;
-      if (lum > 50) {
+      if (lum > 40) {
         bin[y * w + x] = lum / 255;
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
@@ -549,19 +688,23 @@ function preprocessCanvas(canvas) {
     return tf.zeros([1, 28, 28, 1]);
   }
 
-  const bw = maxX - minX + 1;
-  const bh = maxY - minY + 1;
+  // Tambah padding 2px agar stroke di tepi tidak terpotong saat resize
+  const PAD = 2;
+  const pMinX = Math.max(0, minX - PAD), pMinY = Math.max(0, minY - PAD);
+  const pMaxX = Math.min(w-1, maxX + PAD), pMaxY = Math.min(h-1, maxY + PAD);
+  const bw = pMaxX - pMinX + 1;
+  const bh = pMaxY - pMinY + 1;
 
-  // copy bbox into its own buffer
+  // copy bbox + padding
   const crop = new Float32Array(bw * bh);
   for (let y = 0; y < bh; y++) {
     for (let x = 0; x < bw; x++) {
-      crop[y * bw + x] = bin[(y + minY) * w + (x + minX)];
+      crop[y * bw + x] = bin[(y + pMinY) * w + (x + pMinX)];
     }
   }
 
-  // resize longest side to 20px keeping aspect ratio (MNIST convention: digits live in 20x20 inside 28x28)
-  const targetMax = 20;
+  // resize longest side ke 22px (sedikit lebih besar dari 20 agar detail Q/Y/Z terjaga)
+  const targetMax = 22;
   let newW, newH;
   if (bw >= bh) {
     newW = targetMax;
@@ -591,7 +734,7 @@ function preprocessCanvas(canvas) {
     }
   }
 
-  // place in 28x28 centered on center-of-mass
+  // Center di 28x28 menggunakan center-of-mass (sesuai distribusi training EMNIST)
   const out = new Float32Array(28 * 28);
   let sumX = 0, sumY = 0, sumW = 0;
   for (let y = 0; y < newH; y++) {
@@ -602,11 +745,13 @@ function preprocessCanvas(canvas) {
   }
   const cmx = sumW > 0 ? sumX / sumW : newW / 2;
   const cmy = sumW > 0 ? sumY / sumW : newH / 2;
-  const offX = Math.round(14 - cmx);
-  const offY = Math.round(14 - cmy);
+  // Clamp offset agar tidak terlalu jauh ke tepi (penting untuk Q, Y, Z)
+  const offX = Math.max(-3, Math.min(3, Math.round(14 - cmx)));
+  const offY = Math.max(-3, Math.min(3, Math.round(14 - cmy)));
   for (let y = 0; y < newH; y++) {
     for (let x = 0; x < newW; x++) {
-      const dx = x + offX, dy = y + offY;
+      const dx = x + offX + Math.floor((28 - newW) / 2);
+      const dy = y + offY + Math.floor((28 - newH) / 2);
       if (dx >= 0 && dx < 28 && dy >= 0 && dy < 28) {
         out[dy * 28 + dx] = resized[y * newW + x];
       }
@@ -616,10 +761,86 @@ function preprocessCanvas(canvas) {
   return tf.tensor4d(out, [1, 28, 28, 1]);
 }
 
+// ===== POST-PROCESSING UNTUK Q, Y, Z =====
+// Mengatasi kelemahan model CNN untuk huruf yang mirip: O↔Q, V↔Y, S↔Z
+function postProcessLetter(letter, probs, canvas) {
+  const w = canvas.width, h = canvas.height;
+  const data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
+
+  // Hitung densitas piksel di region tertentu (persentase 0-1)
+  function regionDensity(x1f, y1f, x2f, y2f) {
+    const x1 = Math.floor(x1f * w), y1 = Math.floor(y1f * h);
+    const x2 = Math.floor(x2f * w), y2 = Math.floor(y2f * h);
+    let lit = 0, total = 0;
+    for (let y = y1; y < y2; y++) {
+      for (let x = x1; x < x2; x++) {
+        if ((data[(y * w + x) * 4] + data[(y * w + x) * 4 + 1] + data[(y * w + x) * 4 + 2]) / 3 > 40) lit++;
+        total++;
+      }
+    }
+    return total > 0 ? lit / total : 0;
+  }
+
+  // Q vs O: Q punya stroke/ekor di bagian dalam bawah-kanan lingkaran
+  if (letter === 'O') {
+    const idxQ = LETTERS.indexOf('Q');
+    if (idxQ >= 0 && probs[idxQ] > 0.08) {
+      // Cek densitas di bagian tengah bawah-kanan (posisi ekor Q)
+      const innerBR = regionDensity(0.42, 0.55, 0.72, 0.85);
+      if (innerBR > 0.18) return 'Q';
+    }
+  }
+
+  // Y vs V: Y punya batang vertikal di bagian bawah
+  if (letter === 'V') {
+    const idxY = LETTERS.indexOf('Y');
+    if (idxY >= 0 && probs[idxY] > 0.08) {
+      // Cek densitas di bagian bawah-tengah (batang Y)
+      const botCenter = regionDensity(0.35, 0.55, 0.65, 0.90);
+      if (botCenter > 0.20) return 'Y';
+    }
+  }
+  if (letter === 'Y') {
+    // Pastikan Y benar: harus ada stroke di atas (dua diagonal) DAN bawah (batang)
+    const topLeft  = regionDensity(0.05, 0.05, 0.45, 0.45);
+    const topRight = regionDensity(0.55, 0.05, 0.95, 0.45);
+    const botMid   = regionDensity(0.35, 0.55, 0.65, 0.95);
+    if (topLeft < 0.05 || topRight < 0.05) return 'V';  // tidak ada V-shape = V
+    if (botMid < 0.10) return 'V';                       // tidak ada batang = V
+  }
+
+  // Z vs S: Z punya garis datar atas dan bawah + diagonal, S lebih melengkung
+  if (letter === 'S') {
+    const idxZ = LETTERS.indexOf('Z');
+    if (idxZ >= 0 && probs[idxZ] > 0.10) {
+      // Z: baris atas lebar DAN baris bawah lebar (garis horizontal)
+      const topRow = regionDensity(0.05, 0.05, 0.95, 0.20);
+      const botRow = regionDensity(0.05, 0.80, 0.95, 0.95);
+      if (topRow > 0.25 && botRow > 0.25) return 'Z';
+    }
+  }
+  if (letter === 'Z') {
+    // Pastikan Z benar: diagonal di tengah + garis top dan bottom
+    const topRow = regionDensity(0.05, 0.05, 0.95, 0.22);
+    const botRow = regionDensity(0.05, 0.78, 0.95, 0.95);
+    if (topRow < 0.15 || botRow < 0.15) return 'S';
+  }
+
+  return letter;
+}
+
 // ===== CHECK HURUF =====
 async function checkHuruf(lang) {
+  if (!hasDrawn) {
+    showToast('✏️ Tulis huruf dulu ya!', 'info');
+    return;
+  }
   if (!model) {
-    showToast('⏳ Model sedang dimuat...', 'info');
+    showToast('⏳ Model sedang dimuat, tunggu sebentar...', 'info');
+    return;
+  }
+  if (currentChallenge === null) {
+    showToast('🎯 Pilih tantangan huruf dulu!', 'info');
     return;
   }
   const ring = document.getElementById('loadingRing');
@@ -634,46 +855,58 @@ async function checkHuruf(lang) {
     const results = Array.from(preds);
     ring.style.display = 'none';
 
-    // Skip index 0 (class "0"), use 1-26 for A-Z
+    // Model output: 27 kelas → index 0 dibuang, index 1-26 = A-Z
     const lettersOnly = results.slice(1);
-    // softmax-normalize so probabilities sum to 1 (handles unnormalized logits too)
     const maxLogit = Math.max(...lettersOnly);
     const exps = lettersOnly.map(v => Math.exp(v - maxLogit));
     const sumExp = exps.reduce((a, b) => a + b, 0);
     const probs = exps.map(v => v / sumExp);
-    // if softmax of already-softmaxed values, fall back to original (heuristic: if max prob < 0.05 we're way off)
     const useProbs = probs.some(p => p > 0.05) ? probs : lettersOnly;
     const maxVal = Math.max(...useProbs);
     const maxIdx = useProbs.indexOf(maxVal);
-    const letter = LETTERS[maxIdx];
-    const confidence = Math.round(Math.min(1, Math.max(0, maxVal)) * 100);
+    const rawLetter = LETTERS[maxIdx];
+    // Post-processing untuk Q, Y, Z yang sering ambigu
+    const letter = postProcessLetter(rawLetter, useProbs, drawCanvas);
+    const finalIdx = LETTERS.indexOf(letter);
+    const confidence = Math.round(Math.min(1, Math.max(0, finalIdx >= 0 ? useProbs[finalIdx] : maxVal)) * 100);
 
-    // Show result letter
+    // Tampilkan hasil deteksi
     document.getElementById('resultLetter').textContent = letter;
     document.getElementById('confFill').style.width = confidence + '%';
     document.getElementById('confVal').textContent = confidence + '%';
 
-    // Highlight in alphabet grid
+    // Highlight di alphabet grid
     document.querySelectorAll('.alpha-chip').forEach(c => c.classList.remove('active'));
     const chip = document.querySelector(`.alpha-chip[data-letter="${letter}"]`);
     if (chip) chip.classList.add('active');
 
-    // Show letter image on result canvas
+    // Tampilkan gambar huruf di result canvas
     showLetterImage(letter);
 
-    // Play sound
+    // Putar suara
     if (lang === 'en') {
       playSound('suara/English/' + letter + '.mp3');
     } else {
       playSound('suara/Indonesia/' + letter + '.mp3');
     }
 
-    if (confidence >= 60) {
-      showToast('🎉 Huruf ' + letter + ' (' + confidence + '%)', 'correct');
+    // ===== BANDINGKAN dengan tantangan =====
+    scoreTotal++;
+    document.getElementById('scoreTotal').textContent = scoreTotal;
+
+    if (letter === currentChallenge) {
+      scoreCorrect++;
+      document.getElementById('scoreCorrect').textContent = scoreCorrect;
+      setVerdict('correct', '🎉 Hebat! Kamu benar!');
+      showToast('🎊 Huruf ' + letter + ' (' + confidence + '%)! Bagus sekali!', 'correct');
       triggerConfetti();
     } else {
-      showToast('🤔 Sepertinya huruf ' + letter + '... Coba lagi!', 'wrong');
+      scoreWrong++;
+      document.getElementById('scoreWrong').textContent = scoreWrong;
+      setVerdict('wrong', '❌ Kamu tulis ' + letter + ', harusnya ' + currentChallenge + '. Coba lagi!');
+      showToast('😊 Terdeteksi: ' + letter + ', harusnya: ' + currentChallenge + '. Semangat!', 'wrong');
     }
+
   } catch(e) {
     ring.style.display = 'none';
     showToast('❌ Gagal mendeteksi, coba lagi!', 'wrong');
@@ -774,6 +1007,18 @@ function triggerConfetti() {
   }
   animate();
 }
+
+// Auto-start challenge saat halaman load (tunggu model siap)
+window.addEventListener('load', () => {
+  nextChallenge();
+  // Coba ulang jika model belum load saat pertama kali cek
+  const checkModel = setInterval(() => {
+    if (model) {
+      clearInterval(checkModel);
+      showToast('✅ Model siap! Yuk mulai menulis!', 'correct');
+    }
+  }, 500);
+});
 </script>
 
 </body>

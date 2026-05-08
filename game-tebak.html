@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tebak Cerdas! 🧠</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+    body{font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-user-select:none;user-select:none;background:#f8f0ff;}
+
+    /* ─── BACKGROUND ─── */
+    .bg-grad{position:fixed;inset:0;background:linear-gradient(160deg,#a18cd1 0%,#fbc2eb 50%,#ffd89b 100%);z-index:0;}
+    .bg-deco{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+    .deco-shape{position:absolute;border-radius:50%;opacity:0.12;}
+
+    /* ─── TOPBAR ─── */
+    .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,0.65);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.5);}
+    .back-link{color:#7B5EA7;text-decoration:none;font-weight:800;font-size:0.95rem;padding:7px 14px;border-radius:12px;background:rgba(123,94,167,0.1);transition:background 0.2s;}
+    .back-link:hover{background:rgba(123,94,167,0.2);}
+    .topbar-title{font-family:'Fredoka One',cursive;font-size:1.4rem;color:#7B5EA7;}
+    .music-btn{background:rgba(123,94,167,0.12);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;}
+
+    /* ─── PROGRESS ─── */
+    .progress-wrap{padding:12px 20px 4px;position:relative;z-index:10;}
+    .progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+    .prog-text{font-family:'Fredoka One',cursive;font-size:1rem;color:#7B5EA7;}
+    .prog-score{font-family:'Fredoka One',cursive;font-size:1rem;color:#FF6B35;}
+    .progress-bar{height:12px;background:rgba(255,255,255,0.5);border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,0.8);}
+    .progress-fill{height:100%;background:linear-gradient(90deg,#7B5EA7,#FF6B9D);border-radius:6px;transition:width 0.5s cubic-bezier(.34,1.56,.64,1);}
+
+    /* ─── MASCOT ─── */
+    .mascot-wrap{display:flex;justify-content:center;padding:8px 0 4px;position:relative;z-index:10;}
+    .mascot{font-size:3.5rem;animation:mascotBounce 2.5s ease-in-out infinite;}
+    @keyframes mascotBounce{0%,100%{transform:translateY(0) rotate(0deg);}40%{transform:translateY(-14px) rotate(-5deg);}60%{transform:translateY(-8px) rotate(5deg);}}
+    .speech-bubble{position:relative;background:white;border-radius:18px;padding:10px 18px;font-family:'Fredoka One',cursive;font-size:1rem;color:#7B5EA7;box-shadow:0 4px 16px rgba(0,0,0,0.1);margin-left:12px;max-width:200px;text-align:center;}
+    .speech-bubble::before{content:'';position:absolute;left:-10px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:white;}
+
+    /* ─── QUESTION CARD ─── */
+    .question-wrap{padding:8px 16px;position:relative;z-index:10;}
+    .q-card{background:white;border-radius:24px;padding:20px 20px 16px;box-shadow:0 8px 30px rgba(123,94,167,0.15);text-align:center;}
+    .q-type-badge{display:inline-block;background:linear-gradient(135deg,#7B5EA7,#FF6B9D);color:white;font-size:0.75rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;padding:4px 14px;border-radius:20px;margin-bottom:10px;}
+    .q-visual{font-size:clamp(3rem,12vw,5rem);line-height:1.1;margin:6px 0;min-height:60px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;}
+    .q-visual.big-letter{font-family:'Fredoka One',cursive;background:linear-gradient(135deg,#7B5EA7,#FF6B9D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .q-text{font-family:'Fredoka One',cursive;font-size:clamp(1rem,4vw,1.4rem);color:#333;margin-top:6px;}
+
+    /* ─── ANSWER BUTTONS ─── */
+    .answers-wrap{padding:6px 14px 12px;position:relative;z-index:10;}
+    .answers-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .ans-btn{font-family:'Fredoka One',cursive;font-size:clamp(1.2rem,5vw,1.8rem);padding:18px 10px;border-radius:20px;border:3px solid transparent;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;display:flex;flex-direction:column;align-items:center;gap:4px;background:white;color:#333;box-shadow:0 4px 14px rgba(0,0,0,0.08);}
+    .ans-btn .ans-sub{font-size:0.7rem;color:#aaa;font-family:'Nunito',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;}
+    .ans-btn:hover,.ans-btn:active{transform:scale(1.04);}
+    .ans-btn.correct{background:linear-gradient(135deg,#6BCB77,#4CAF50)!important;color:white!important;border-color:transparent!important;animation:correctPop 0.4s ease;}
+    .ans-btn.wrong{background:linear-gradient(135deg,#FF6B6B,#E53935)!important;color:white!important;border-color:transparent!important;animation:wrongWiggle 0.4s ease;}
+    .ans-btn.reveal{background:rgba(107,203,119,0.2)!important;border-color:#6BCB77!important;}
+    .ans-btn:disabled{pointer-events:none;}
+    @keyframes correctPop{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1.05);}}
+    @keyframes wrongWiggle{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+
+    .bg-a{background:linear-gradient(135deg,#fff9e6,#fff0cc)!important;border-color:#FFD93D!important;}
+    .bg-b{background:linear-gradient(135deg,#e6f9f8,#ccf0ee)!important;border-color:#4ECDC4!important;}
+    .bg-c{background:linear-gradient(135deg,#fce4ec,#f8bbd9)!important;border-color:#FF6B9D!important;}
+    .bg-d{background:linear-gradient(135deg,#ede7f6,#d1c4e9)!important;border-color:#9B59B6!important;}
+
+    /* ─── RESULT POPUP ─── */
+    .result-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:100;padding:20px 40px;border-radius:24px;font-family:'Fredoka One',cursive;font-size:1.6rem;color:white;text-align:center;pointer-events:none;display:none;box-shadow:0 10px 40px rgba(0,0,0,0.2);}
+    .result-popup.show{display:block;animation:resultPop 0.8s ease-out forwards;}
+    .result-popup.correct-popup{background:linear-gradient(135deg,#6BCB77,#4CAF50);}
+    .result-popup.wrong-popup{background:linear-gradient(135deg,#FF6B6B,#E53935);}
+    @keyframes resultPop{0%{transform:translate(-50%,-50%) scale(0.5);opacity:1;}60%{transform:translate(-50%,-55%) scale(1.05);opacity:1;}100%{transform:translate(-50%,-60%) scale(1);opacity:0;}}
+
+    /* ─── UTILITY ─── */
+    .d-none{display:none!important;}
+    #progFill{width:10%;}
+    .back-link-bottom{color:rgba(255,255,255,0.6);font-weight:800;font-size:0.9rem;text-decoration:none;margin-top:4px;}
+    .back-link-bottom-dark{color:rgba(255,255,255,0.5);font-weight:800;font-size:0.9rem;text-decoration:none;}
+
+    /* ─── SCREENS ─── */
+    .full-screen{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;}
+    #startScreen{background:linear-gradient(135deg,#a18cd1 0%,#fbc2eb 100%);}
+    .st-title{font-family:'Fredoka One',cursive;font-size:clamp(2rem,8vw,3.2rem);color:white;text-shadow:3px 3px 0 rgba(0,0,0,0.1);}
+    .st-mascot{font-size:5rem;animation:mascotBounce 2s ease-in-out infinite;}
+    .st-sub{font-size:1.05rem;color:rgba(255,255,255,0.85);font-weight:800;max-width:320px;}
+    .category-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+    .cat-btn{font-family:'Fredoka One',cursive;font-size:1.25rem;padding:14px 28px;border-radius:18px;border:none;cursor:pointer;color:white;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 6px 18px rgba(0,0,0,0.15);}
+    .cat-btn:hover{transform:scale(1.07);}
+    .cat-btn.huruf{background:linear-gradient(135deg,#FF6B35,#FFD93D);}
+    .cat-btn.angka{background:linear-gradient(135deg,#4ECDC4,#7B5EA7);}
+    .cat-btn.mix{background:linear-gradient(135deg,#6BCB77,#4ECDC4);}
+    #endScreen{background:linear-gradient(135deg,#f6d365,#fda085);display:none;}
+    .end-trophy{font-size:5rem;animation:trophy 1.5s ease infinite;}
+    @keyframes trophy{0%,100%{transform:rotate(-10deg);}50%{transform:rotate(10deg);}}
+    .end-title{font-family:'Fredoka One',cursive;font-size:2.5rem;color:white;text-shadow:3px 3px 0 rgba(0,0,0,0.1);}
+    .end-stars{font-size:2.8rem;letter-spacing:6px;}
+    .end-score{font-family:'Fredoka One',cursive;font-size:3rem;color:white;}
+    .end-detail{font-size:0.95rem;color:rgba(255,255,255,0.8);font-weight:800;}
+    .end-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+    .end-btn{font-family:'Fredoka One',cursive;font-size:1.15rem;padding:13px 28px;border-radius:18px;border:none;cursor:pointer;color:white;background:rgba(255,255,255,0.25);transition:transform 0.2s;}
+    .end-btn:hover{transform:scale(1.06);}
+  </style>
+</head>
+<body>
+
+<div class="bg-grad"></div>
+<div class="bg-deco" id="bgDeco"></div>
+<div class="result-popup" id="resultPopup"></div>
+
+<!-- TOPBAR -->
+<nav class="topbar d-none" id="topbar">
+  <a href="index.html" class="back-link">← Menu</a>
+  <div class="topbar-title">🧠 Tebak Cerdas!</div>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+</nav>
+
+<!-- PROGRESS -->
+<div class="progress-wrap d-none" id="progressWrap">
+  <div class="progress-row">
+    <span class="prog-text" id="progText">1 / 10</span>
+    <span class="prog-score" id="progScore">⭐ 0</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+</div>
+
+<!-- MASCOT -->
+<div class="mascot-wrap d-none" id="mascotWrap">
+  <span class="mascot" id="mascot">🦊</span>
+  <div class="speech-bubble" id="speechBubble">Siap belajar?</div>
+</div>
+
+<!-- QUESTION -->
+<div class="question-wrap d-none" id="questionWrap">
+  <div class="q-card">
+    <div class="q-type-badge" id="qBadge">Huruf</div>
+    <div class="q-visual" id="qVisual"></div>
+    <div class="q-text" id="qText"></div>
+  </div>
+</div>
+
+<!-- ANSWERS -->
+<div class="answers-wrap d-none" id="answersWrap">
+  <div class="answers-grid" id="answersGrid"></div>
+</div>
+
+<!-- START SCREEN -->
+<div class="full-screen" id="startScreen">
+  <span class="st-mascot">🦊</span>
+  <div class="st-title">🧠 Tebak Cerdas!</div>
+  <div class="st-sub">Jawab pertanyaan huruf dan angka. Siapa yang paling pintar? 🌟</div>
+  <div class="category-btns">
+    <button class="cat-btn huruf" onclick="startGame('huruf')">🔤 Huruf</button>
+    <button class="cat-btn angka" onclick="startGame('angka')">🔢 Angka</button>
+    <button class="cat-btn mix" onclick="startGame('mix')">🌈 Campur</button>
+  </div>
+  <a href="index.html" class="back-link-bottom">← Kembali ke Menu</a>
+</div>
+
+<!-- END SCREEN -->
+<div class="full-screen d-none" id="endScreen">
+  <div class="end-trophy">🏆</div>
+  <div class="end-title" id="endTitle">Hebat!</div>
+  <div class="end-stars" id="endStars">⭐⭐⭐</div>
+  <div class="end-score" id="endScore">10/10</div>
+  <div class="end-detail" id="endDetail">Kamu menjawab dengan benar!</div>
+  <div class="end-btns">
+    <button class="end-btn" onclick="restartGame()">🔄 Main Lagi!</button>
+    <button class="end-btn" onclick="showStart()">🏠 Ganti Mode</button>
+  </div>
+  <a href="index.html" class="back-link-bottom-dark">← Kembali ke Menu</a>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  AUDIO
+// ═══════════════════════════════════════════════
+let AC=null, musicOn=true, melodyTO=null;
+function getAC(){
+  if(!AC) AC=new(window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended') AC.resume(); return AC;
+}
+const NOTE={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25};
+const SONG=[
+  ['E4',.28],['E4',.28],['F4',.28],['G4',.28],['G4',.28],['F4',.28],['E4',.28],['D4',.28],
+  ['C4',.28],['C4',.28],['D4',.28],['E4',.28],['E4',.42],['D4',.14],['D4',.56],
+  ['E4',.28],['E4',.28],['F4',.28],['G4',.28],['G4',.28],['F4',.28],['E4',.28],['D4',.28],
+  ['C4',.28],['C4',.28],['D4',.28],['E4',.28],['D4',.42],['C4',.14],['C4',.56],
+];
+function playMelody(){
+  if(!musicOn) return;
+  const ctx=getAC(); let t=ctx.currentTime+.05,tot=0;
+  SONG.forEach(([n,d])=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    o.type='sine';o.frequency.value=NOTE[n];
+    g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.85);
+    o.start(t);o.stop(t+d);t+=d;tot+=d;
+  });
+  melodyTO=setTimeout(playMelody,tot*1000-100);
+}
+function sfx(t){
+  const ctx=getAC(),now=ctx.currentTime;
+  const tone=(f,st,d,v=.3,w='sine')=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);o.type=w;o.frequency.value=f;
+    g.gain.setValueAtTime(v,now+st);g.gain.exponentialRampToValueAtTime(.001,now+st+d);
+    o.start(now+st);o.stop(now+st+d);
+  };
+  if(t==='correct'){[523,659,784].forEach((f,i)=>tone(f,i*.07,.25,.22));}
+  else if(t==='wrong'){tone(220,.0,.3,.2,'sawtooth');}
+  else if(t==='win'){[392,494,587,784,988].forEach((f,i)=>tone(f,i*.09,.3,.2));}
+  else if(t==='click'){tone(660,.0,.05,.1);}
+}
+function toggleMusic(){
+  musicOn=!musicOn;
+  document.getElementById('musicBtn').textContent=musicOn?'🎵':'🔇';
+  if(musicOn) playMelody(); else clearTimeout(melodyTO);
+}
+
+// ═══════════════════════════════════════════════
+//  QUESTION BANK
+// ═══════════════════════════════════════════════
+const HURUF='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const LETTER_PICS={
+  A:{e:'🍎',w:'Apel'},B:{e:'⚽',w:'Bola'},C:{e:'🍒',w:'Ceri'},D:{e:'🎲',w:'Dadu'},
+  E:{e:'🍦',w:'Es'},G:{e:'🐘',w:'Gajah'},H:{e:'🐯',w:'Harimau'},I:{e:'🐟',w:'Ikan'},
+  J:{e:'🦒',w:'Jerapah'},K:{e:'🐱',w:'Kucing'},L:{e:'💡',w:'Lampu'},M:{e:'🐒',w:'Monyet'},
+  N:{e:'🍍',w:'Nanas'},P:{e:'🍌',w:'Pisang'},R:{e:'🍞',w:'Roti'},S:{e:'🐄',w:'Sapi'},
+  T:{e:'🐭',w:'Tikus'},U:{e:'🐛',w:'Ulat'},Z:{e:'🦓',w:'Zebra'},
+};
+const NUM_NAMES=['Nol','Satu','Dua','Tiga','Empat','Lima','Enam','Tujuh','Delapan','Sembilan','Sepuluh'];
+const MASCOTS=['🦊','🐼','🦁','🐯','🦝','🐸','🐻','🦄'];
+
+// Tipe soal
+function makeLetterRecog(){
+  const l=randFrom(HURUF);
+  const opts=shuffle([l,...randOthers(HURUF,l,3)]);
+  return {badge:'Huruf Apa?',visual:l,visualClass:'big-letter',text:'Huruf apa ini?',
+    opts:opts.map(o=>({label:o,sub:'',correct:o===l}))};
+}
+function makeLetterFromPic(){
+  const keys=Object.keys(LETTER_PICS);
+  const k=randFrom(keys);
+  const p=LETTER_PICS[k];
+  const opts=shuffle([k,...randOthers(HURUF,k,3)]);
+  return {badge:'Huruf Awal',visual:p.e,text:'Huruf apa untuk '+p.w+'?',
+    opts:opts.map(o=>({label:o,sub:'',correct:o===k}))};
+}
+function makePicFromLetter(){
+  const keys=Object.keys(LETTER_PICS);
+  const k=randFrom(keys);
+  const correct=LETTER_PICS[k];
+  const wrong=shuffle(keys.filter(x=>x!==k)).slice(0,3).map(x=>LETTER_PICS[x]);
+  const opts=shuffle([correct,...wrong]);
+  return {badge:'Gambarnya?',visual:k,visualClass:'big-letter',text:'Gambar mana yang mulai dari '+k+'?',
+    opts:opts.map(o=>({label:o.e,sub:o.w,correct:o===correct}))};
+}
+function makeCountObjects(){
+  const n=1+Math.floor(Math.random()*6);
+  const emojis=['⭐','🍎','🎈','🐟','🌸','🏀','🦋','🍭'];
+  const e=randFrom(emojis);
+  const arr=Array(n).fill(e).join(' ');
+  const opts=shuffle(genNumOpts(n,4));
+  return {badge:'Berapa?',visual:arr,text:'Ada berapa '+e+'?',
+    opts:opts.map(o=>({label:String(o),sub:NUM_NAMES[o],correct:o===n}))};
+}
+function makeNumName(){
+  const n=0+Math.floor(Math.random()*10);
+  const opts=shuffle(genNumOpts(n,4));
+  return {badge:'Nama Angka',visual:String(n),visualClass:'big-letter',text:'Angka '+n+' namanya apa?',
+    opts:opts.map(o=>({label:NUM_NAMES[o],sub:String(o),correct:o===n}))};
+}
+function makeSeqAfter(){
+  const n=0+Math.floor(Math.random()*8);
+  const opts=shuffle(genNumOpts(n+1,4));
+  return {badge:'Angka Berikut',visual:String(n)+'  →  ?',visualClass:'big-letter',text:'Angka setelah '+n+' adalah...',
+    opts:opts.map(o=>({label:String(o),sub:NUM_NAMES[o]||'',correct:o===n+1}))};
+}
+function makeSeqBefore(){
+  const n=1+Math.floor(Math.random()*8);
+  const opts=shuffle(genNumOpts(n-1,4));
+  return {badge:'Angka Sebelum',visual:'?  →  '+n,visualClass:'big-letter',text:'Angka sebelum '+n+' adalah...',
+    opts:opts.map(o=>({label:String(o),sub:NUM_NAMES[o]||'',correct:o===n-1}))};
+}
+function makeBigger(){
+  let a=Math.floor(Math.random()*8), b=a+1+Math.floor(Math.random()*3);
+  const opts=[{label:String(a),sub:NUM_NAMES[a],correct:false},{label:String(b),sub:NUM_NAMES[b],correct:true}];
+  return {badge:'Lebih Besar',visual:a+' atau '+b+'?',visualClass:'big-letter',text:'Mana angka yang lebih besar?',opts};
+}
+
+const HURUF_GENS=[makeLetterRecog,makeLetterFromPic,makePicFromLetter];
+const ANGKA_GENS=[makeCountObjects,makeNumName,makeSeqAfter,makeSeqBefore];
+const MIX_GENS=[...HURUF_GENS,...ANGKA_GENS];
+
+function genNumOpts(correct,count){
+  const s=new Set([correct]);
+  while(s.size<count){
+    let n=Math.max(0,correct+Math.floor(Math.random()*7)-3);
+    s.add(n);
+  }
+  return [...s];
+}
+function randFrom(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function randOthers(arr,exclude,n){return shuffle(arr.filter(x=>x!==exclude)).slice(0,n);}
+function shuffle(a){return a.sort(()=>Math.random()-.5);}
+
+// ═══════════════════════════════════════════════
+//  GAME STATE
+// ═══════════════════════════════════════════════
+let gameMode='huruf', questions=[], qIdx=0, correct=0, total=10;
+let currentQ=null, answered=false;
+const ANS_COLORS=['bg-a','bg-b','bg-c','bg-d'];
+const CORRECT_MSG=['Betul! 🎉','Wah, pintar! ⭐','Hebat! 🏆','Benar! 🌟','Bagus! 🎊'];
+const WRONG_MSG=['Coba lagi! 😊','Belum tepat, yuk belajar! 📚','Hampir! 😄','Jangan menyerah! 💪'];
+let mascotIndex=0;
+
+function startGame(mode){
+  gameMode=mode;
+  qIdx=0; correct=0; answered=false;
+  const gens = mode==='huruf'?HURUF_GENS:mode==='angka'?ANGKA_GENS:MIX_GENS;
+  questions=Array.from({length:total},()=>gens[Math.floor(Math.random()*gens.length)]());
+  mascotIndex=Math.floor(Math.random()*MASCOTS.length);
+  document.getElementById('mascot').textContent=MASCOTS[mascotIndex];
+  const show=['topbar','progressWrap','mascotWrap','questionWrap','answersWrap'];
+  const hide=['startScreen','endScreen'];
+  show.forEach(id=>document.getElementById(id).classList.remove('d-none'));
+  hide.forEach(id=>document.getElementById(id).classList.add('d-none'));
+  playMelody();
+  showQuestion();
+}
+
+function showStart(){
+  clearTimeout(melodyTO);
+  const hide=['topbar','progressWrap','mascotWrap','questionWrap','answersWrap','endScreen'];
+  hide.forEach(id=>document.getElementById(id).classList.add('d-none'));
+  document.getElementById('startScreen').classList.remove('d-none');
+}
+function restartGame(){document.getElementById('endScreen').classList.add('d-none'); startGame(gameMode);}
+
+function showQuestion(){
+  if(qIdx>=total){endGame();return;}
+  answered=false;
+  currentQ=questions[qIdx];
+
+  // Progress
+  document.getElementById('progText').textContent=(qIdx+1)+' / '+total;
+  document.getElementById('progScore').textContent='⭐ '+correct;
+  document.getElementById('progFill').style.width=(((qIdx)/total)*100+10)+'%';
+
+  // Badge + visual
+  document.getElementById('qBadge').textContent=currentQ.badge;
+  const vis=document.getElementById('qVisual');
+  vis.className='q-visual'+(currentQ.visualClass?' '+currentQ.visualClass:'');
+  vis.textContent=currentQ.visual;
+  document.getElementById('qText').textContent=currentQ.text;
+
+  // Mascot speech
+  document.getElementById('speechBubble').textContent='Pilih jawabannya! 👇';
+
+  // Answer buttons
+  const grid=document.getElementById('answersGrid');
+  grid.innerHTML='';
+  // 2 or 4 options
+  const opts=currentQ.opts;
+  grid.style.gridTemplateColumns=opts.length===2?'1fr 1fr':'1fr 1fr';
+  opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='ans-btn '+ANS_COLORS[i%ANS_COLORS.length];
+    btn.innerHTML=`<span>${opt.label}</span>${opt.sub?`<span class="ans-sub">${opt.sub}</span>`:''}`;
+    btn.addEventListener('click',()=>answer(btn,opt.correct,i));
+    grid.appendChild(btn);
+  });
+}
+
+function answer(btn, correct_ans, idx){
+  if(answered) return;
+  answered=true;
+  sfx('click');
+  const grid=document.getElementById('answersGrid');
+  const allBtns=grid.querySelectorAll('.ans-btn');
+  allBtns.forEach(b=>b.disabled=true);
+
+  if(correct_ans){
+    btn.classList.add('correct');
+    correct++; sfx('correct');
+    document.getElementById('progScore').textContent='⭐ '+correct;
+    document.getElementById('mascot').style.animation='none';
+    document.getElementById('mascot').textContent='😄';
+    document.getElementById('speechBubble').textContent=CORRECT_MSG[Math.floor(Math.random()*CORRECT_MSG.length)];
+    showPopup('correct', CORRECT_MSG[Math.floor(Math.random()*CORRECT_MSG.length)]);
+    setTimeout(()=>{
+      document.getElementById('mascot').style.animation='';
+      document.getElementById('mascot').textContent=MASCOTS[mascotIndex];
+    }, 800);
+  } else {
+    btn.classList.add('wrong'); sfx('wrong');
+    // Show correct answer
+    allBtns.forEach((b,i)=>{if(currentQ.opts[i].correct)b.classList.add('reveal');});
+    document.getElementById('mascot').textContent='😢';
+    document.getElementById('speechBubble').textContent=WRONG_MSG[Math.floor(Math.random()*WRONG_MSG.length)];
+    showPopup('wrong', WRONG_MSG[Math.floor(Math.random()*WRONG_MSG.length)]);
+    setTimeout(()=>{document.getElementById('mascot').textContent=MASCOTS[mascotIndex];},800);
+  }
+
+  qIdx++;
+  setTimeout(showQuestion, 1400);
+}
+
+function showPopup(type, msg){
+  const p=document.getElementById('resultPopup');
+  p.textContent=(type==='correct'?'✅ ':'❌ ')+msg;
+  p.className='result-popup show '+(type==='correct'?'correct-popup':'wrong-popup');
+  setTimeout(()=>p.className='result-popup',900);
+}
+
+function endGame(){
+  clearTimeout(melodyTO);
+  ['topbar','progressWrap','mascotWrap','questionWrap','answersWrap'].forEach(id=>
+    document.getElementById(id).classList.add('d-none'));
+  const pct=correct/total;
+  const stars=pct>=0.9?3:pct>=0.6?2:pct>=0.3?1:0;
+  const title=pct>=0.9?'Luar Biasa! 🏆':pct>=0.6?'Bagus Sekali! 🎉':pct>=0.3?'Terus Belajar! 💪':'Jangan Menyerah! 😊';
+  document.getElementById('endTitle').textContent=title;
+  document.getElementById('endStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  document.getElementById('endScore').textContent=correct+' / '+total+' Benar';
+  document.getElementById('endDetail').textContent='Nilaimu: '+Math.round(pct*100)+'%';
+  document.getElementById('endScreen').classList.remove('d-none');
+  sfx(stars>=2?'win':'wrong');
+}
+
+// ═══════════════════════════════════════════════
+//  DECORATIVE SHAPES
+// ═══════════════════════════════════════════════
+const deco=document.getElementById('bgDeco');
+['#FFD93D','#FF6B9D','#7B5EA7','#4ECDC4','#6BCB77','#FF6B35'].forEach((c,i)=>{
+  const d=document.createElement('div');
+  d.className='deco-shape';
+  const sz=80+Math.random()*160;
+  d.style.cssText=`width:${sz}px;height:${sz}px;background:${c};left:${Math.random()*100}%;top:${Math.random()*100}%;animation:none;`;
+  deco.appendChild(d);
+});
+</script>
+</body>
+</html>

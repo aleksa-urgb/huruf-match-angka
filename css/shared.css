@@ -138,6 +138,7 @@ canvas {
 .btn-check-id { background: linear-gradient(135deg, #E74C3C, #C0392B); }
 .btn-check   { background: linear-gradient(135deg, #F39C12, #E67E22); }
 .btn-next    { background: linear-gradient(135deg, #6BCB77, #4CAF50); }
+.btn-next-auto { margin-left: auto; }
 
 /* File input hidden */
 input[type="file"] { display: none; }
