@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Angka 0-9 🔢</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.16.0/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/shared.css" />
+  <style>
+    .topbar {
+      border-bottom: 4px solid var(--blue);
+    }
+
+    .topbar-title {
+      color: var(--blue);
+    }
+
+    /* Hero */
+    .hero-banner {
+      background: linear-gradient(135deg, #4ECDC4 0%, #45B7D1 50%, #9B59B6 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 8px 30px rgba(78, 205, 196, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: '🔢';
+      position: absolute;
+      right: 20px;
+      font-size: 5rem;
+      opacity: 0.25;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Challenge panel */
+    .challenge-panel {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .challenge-label {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      color: #aaa;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .challenge-number {
+      font-family: 'Fredoka One', cursive;
+      font-size: 7rem;
+      color: var(--blue);
+      line-height: 1;
+      text-shadow: 4px 4px 0 rgba(78, 205, 196, 0.2);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .challenge-img {
+      display: block;
+      max-height: 120px;
+      margin: 10px auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .challenge-sub {
+      font-size: 0.9rem;
+      color: #888;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Canvas panel */
+    .canvas-panel {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-label {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #drawCanvas {
+      width: 100%;
+      height: 240px;
+      border-radius: 14px;
+      background: #000;
+      border: 3px solid #333;
+      display: block;
+    }
+
+    #resultCanvas {
+      width: 100%;
+      height: 240px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e8f9f8, #e0f4ff);
+      border: 3px dashed var(--blue);
+      display: block;
+    }
+
+    /* Result area */
+    .result-area {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .result-box {
+      background: linear-gradient(135deg, #e8f9f8, #d0f0ee);
+      border-radius: var(--radius);
+      padding: 18px 28px;
+      border: 3px solid var(--blue);
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .result-number {
+      font-family: 'Fredoka One', cursive;
+      font-size: 5rem;
+      color: var(--blue);
+      line-height: 1;
+      text-shadow: 3px 3px 0 rgba(78, 205, 196, 0.2);
+    }
+
+    .result-sublabel {
+      font-size: 0.8rem;
+      color: #aaa;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Verdict */
+    .verdict-box {
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3rem;
+      text-align: center;
+      min-width: 160px;
+      transition: all 0.4s;
+    }
+
+    .verdict-box.neutral {
+      background: #f5f5f5;
+      color: #bbb;
+    }
+
+    .verdict-box.correct {
+      background: #d4edda;
+      color: #27ae60;
+      border: 3px solid #27ae60;
+    }
+
+    .verdict-box.wrong {
+      background: #f8d7da;
+      color: #e74c3c;
+      border: 3px solid #e74c3c;
+    }
+
+    /* Number showcase */
+    .numbers-section {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 400px) {
+      .numbers-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .num-chip {
+      background: #e8f9f8;
+      color: var(--blue);
+      border-radius: 14px;
+      height: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(.34, 1.56, .64, 1);
+      border: 2px solid transparent;
+    }
+
+    .num-chip span.chip-label {
+      font-size: 0.6rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .num-chip:hover,
+    .num-chip.active {
+      background: var(--blue);
+      color: white;
+      transform: scale(1.12);
+      border-color: var(--yellow);
+      box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+    }
+
+    .num-chip.active .chip-label {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* Score tracker */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .score-item {
+      text-align: center;
+    }
+
+    .score-val {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .score-val.correct-val {
+      color: var(--green);
+    }
+
+    .score-val.wrong-val {
+      color: var(--red);
+    }
+
+    .score-val.total-val {
+      color: var(--blue);
+    }
+
+    .score-lbl {
+      font-size: 0.75rem;
+      color: #bbb;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Loading */
+    .loading-ring {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border: 4px solid #f0f0f0;
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 10px auto;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Sound wave */
+    .sound-wave {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .sound-wave.playing {
+      display: flex;
+    }
+
+    .wave-bar {
+      width: 5px;
+      background: var(--blue);
+      border-radius: 3px;
+      animation: waveAnim 0.8s ease-in-out infinite;
+    }
+
+    .wave-bar:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+    .wave-bar:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+
+    .wave-bar:nth-child(4) {
+      animation-delay: 0.3s;
+    }
+
+    .wave-bar:nth-child(5) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes waveAnim {
+
+      0%,
+      100% {
+        height: 8px;
+      }
+
+      50% {
+        height: 24px;
+      }
+    }
+
+    /* Model not available notice */
+    .no-model-notice {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #856404;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Toast -->
+  <div class="toast-feedback" id="toast"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Topbar -->
+  <nav class="topbar">
+    <a href="index.html" class="back-btn">
+      <i class="bi bi-arrow-left"></i> Menu
+    </a>
+    <div class="topbar-title">🔢 Belajar Angka 0–9</div>
+    <span class="topbar-stars">⭐</span>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- Hero -->
+    <div class="hero-banner">
+      <div>
+        <div class="hero-title">Yuk Tulis Angka!</div>
+        <div class="hero-sub">Tulis angka di canvas hitam, lalu tekan Cek Angka! ✍️</div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="info-panel">
+      💡 <strong>Cara Pakai:</strong> Lihat angka tantangan di atas, klik <strong>✏️ Mulai Menulis</strong> dan tulis
+      angka tersebut, lalu tekan <strong>✅ Cek Angka</strong> untuk tahu hasilnya!
+    </div>
+
+    <!-- Score bar -->
+    <div class="score-bar">
+      <div class="score-item">
+        <div class="score-val correct-val" id="scoreCorrect">0</div>
+        <div class="score-lbl">✅ Benar</div>
+      </div>
+      <div class="score-item">
+        <div class="score-val wrong-val" id="scoreWrong">0</div>
+        <div class="score-lbl">❌ Salah</div>
+      </div>
+      <div class="score-item">
+        <div class="score-val total-val" id="scoreTotal">0</div>
+        <div class="score-lbl">📊 Total</div>
+      </div>
+      <button class="fun-btn btn-next" onclick="nextChallenge()" style="margin-left:auto;">
+        <span class="btn-icon">🔀</span> Angka Baru
+      </button>
+    </div>
+
+    <!-- Challenge number -->
+    <div class="challenge-panel">
+      <div class="challenge-label">🎯 Tulis Angka Ini:</div>
+      <span class="challenge-number" id="challengeNum">?</span>
+      <img id="challengeImg" class="challenge-img" src="" alt="" />
+      <div class="challenge-sub" id="challengeSub">Klik "Angka Baru" untuk mulai!</div>
+    </div>
+
+    <!-- No model notice -->
+    <div class="no-model-notice" id="noModelNotice">
+      ⚠️ Model CNN angka (.h5) membutuhkan server Python (Flask). Fitur pengenalan otomatis menggunakan model TF.js
+      sederhana sebagai gantinya. Untuk akurasi penuh, jalankan server Flask dari folder smt5-main.
+    </div>
+
+    <!-- Main grid -->
+    <div class="main-grid">
+      <!-- Draw canvas -->
+      <div class="canvas-panel">
+        <div class="panel-label">✏️ Tulis Angkamu di Sini</div>
+        <canvas id="drawCanvas" width="300" height="240"></canvas>
+        <div class="btn-group-row">
+          <button class="fun-btn btn-write" onclick="enableDrawing()">
+            <span class="btn-icon">✏️</span> Mulai Menulis
+          </button>
+          <button class="fun-btn btn-clear" onclick="clearCanvas()">
+            <span class="btn-icon">🗑️</span> Hapus
+          </button>
+        </div>
+        <div class="btn-group-row">
+          <button class="fun-btn btn-check" onclick="checkAngka()">
+            <span class="btn-icon">✅</span> Cek Angka!
+          </button>
+        </div>
+        <div class="loading-ring" id="loadingRing"></div>
+      </div>
+
+      <!-- Result canvas -->
+      <div class="canvas-panel">
+        <div class="panel-label">🖼️ Angka yang Dikenali</div>
+        <canvas id="resultCanvas" width="300" height="240"></canvas>
+        <div class="sound-wave" id="soundWave">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-area">
+      <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:#aaa;margin-bottom:14px;text-align:center;">
+        Hasil Pengenalan</div>
+      <div class="result-row">
+        <div class="result-box">
+          <div class="result-number" id="resultNum">?</div>
+          <div class="result-sublabel">Angka Terdeteksi</div>
+        </div>
+        <div class="verdict-box neutral" id="verdictBox">
+          Belum ada hasil
+        </div>
+      </div>
+    </div>
+
+    <!-- Numbers grid -->
+    <div class="numbers-section">
+      <div class="section-title" style="color:var(--blue);">
+        🔢 Klik Angka untuk Dengarkan Suara!
+      </div>
+      <div class="numbers-grid" id="numbersGrid"></div>
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+  <script>
+    // ===== STATE =====
+    const NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+    const NUM_NAMES_ID = ['Nol', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan'];
+    let currentChallenge = null;
+    let scoreCorrect = 0, scoreWrong = 0;
+    let drawingEnabled = false;
+
+    // ===== CANVAS SETUP =====
+    const drawCanvas = document.getElementById('drawCanvas');
+    const resultCanvas = document.getElementById('resultCanvas');
+    const ctxDraw = drawCanvas.getContext('2d');
+    const ctxResult = resultCanvas.getContext('2d');
+
+    let isDrawing = false, lastX = 0, lastY = 0;
+    let touchInProgress = false, lastTouchX = 0, lastTouchY = 0;
+    let hasDrawn = false;
+
+    function initCanvas() {
+      ctxDraw.fillStyle = '#000';
+      ctxDraw.fillRect(0, 0, drawCanvas.width, drawCanvas.height);
+      hasDrawn = false;
+    }
+    initCanvas();
+
+    function getScale(canvas) {
+      return canvas.width / canvas.getBoundingClientRect().width;
+    }
+
+    function handleTouchStart(e) {
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        touchInProgress = true;
+        const t = e.touches[0];
+        const rect = drawCanvas.getBoundingClientRect();
+        const sc = getScale(drawCanvas);
+        lastTouchX = (t.clientX - rect.left) * sc;
+        lastTouchY = (t.clientY - rect.top) * sc;
+      }
+    }
+    function handleTouchMove(e) {
+      if (!touchInProgress) return;
+      e.preventDefault();
+      const t = e.touches[0];
+      const rect = drawCanvas.getBoundingClientRect();
+      const sc = getScale(drawCanvas);
+      const tx = (t.clientX - rect.left) * sc;
+      const ty = (t.clientY - rect.top) * sc;
+      drawLine(lastTouchX, lastTouchY, tx, ty);
+      lastTouchX = tx; lastTouchY = ty;
+    }
+    function handleTouchEnd() { touchInProgress = false; }
+
+    function drawLine(x1, y1, x2, y2) {
+      ctxDraw.lineWidth = 14;
+      ctxDraw.lineCap = 'round';
+      ctxDraw.strokeStyle = '#ffffff';
+      ctxDraw.beginPath();
+      ctxDraw.moveTo(x1, y1);
+      ctxDraw.lineTo(x2, y2);
+      ctxDraw.stroke();
+      hasDrawn = true;
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      const sc = getScale(drawCanvas);
+      lastX = e.offsetX * sc; lastY = e.offsetY * sc;
+    }
+    function draw(e) {
+      if (!isDrawing) return;
+      const sc = getScale(drawCanvas);
+      drawLine(lastX, lastY, e.offsetX * sc, e.offsetY * sc);
+      lastX = e.offsetX * sc; lastY = e.offsetY * sc;
+    }
+    function stopDrawing() { isDrawing = false; }
+
+    function enableDrawing() {
+      drawingEnabled = true;
+      drawCanvas.style.cursor = 'crosshair';
+      drawCanvas.style.border = '3px solid ' + 'var(--blue)';
+      drawCanvas.addEventListener('mousedown', startDrawing);
+      drawCanvas.addEventListener('mousemove', draw);
+      drawCanvas.addEventListener('mouseup', stopDrawing);
+      drawCanvas.addEventListener('mouseleave', stopDrawing);
+      drawCanvas.addEventListener('touchstart', handleTouchStart, { passive: false });
+      drawCanvas.addEventListener('touchmove', handleTouchMove, { passive: false });
+      drawCanvas.addEventListener('touchend', handleTouchEnd);
+      showToast('✏️ Sekarang bisa menulis angka!', 'info');
+    }
+
+    function disableDrawing() {
+      drawCanvas.removeEventListener('mousedown', startDrawing);
+      drawCanvas.removeEventListener('mousemove', draw);
+      drawCanvas.removeEventListener('mouseup', stopDrawing);
+      drawCanvas.removeEventListener('mouseleave', stopDrawing);
+      drawCanvas.removeEventListener('touchstart', handleTouchStart);
+      drawCanvas.removeEventListener('touchmove', handleTouchMove);
+      drawCanvas.removeEventListener('touchend', handleTouchEnd);
+    }
+
+    function clearCanvas() {
+      initCanvas();
+      document.getElementById('resultNum').textContent = '?';
+      setVerdict('neutral', 'Belum ada hasil');
+      ctxResult.clearRect(0, 0, resultCanvas.width, resultCanvas.height);
+      ctxResult.fillStyle = '#e8f9f8';
+      ctxResult.fillRect(0, 0, resultCanvas.width, resultCanvas.height);
+      showToast('🗑️ Canvas dibersihkan!', 'info');
+    }
+
+    // ===== CHALLENGE =====
+    function nextChallenge() {
+      const n = Math.floor(Math.random() * 10);
+      currentChallenge = n;
+      document.getElementById('challengeNum').textContent = n;
+      document.getElementById('challengeSub').textContent = NUM_NAMES_ID[n] + ' — Tulis angka ini!';
+      const img = document.getElementById('challengeImg');
+      img.src = 'angka/' + n + '.png';
+      img.onerror = () => img.style.display = 'none';
+      img.onload = () => img.style.display = 'block';
+      setVerdict('neutral', 'Belum ada hasil');
+      document.getElementById('resultNum').textContent = '?';
+      clearCanvas();
+      enableDrawing();
+    }
+
+    // ===== DIGIT DETECTION (Pixel Analysis) =====
+    // Analyzes drawn pixels on the black canvas to estimate which digit was written.
+    function analyzeDrawing() {
+      const w = drawCanvas.width;
+      const h = drawCanvas.height;
+      const imageData = ctxDraw.getImageData(0, 0, w, h);
+      const data = imageData.data;
+
+      // Helper: pixel brightness
+      function bright(x, y) {
+        if (x < 0 || x >= w || y < 0 || y >= h) return 0;
+        const idx = (y * w + x) * 4;
+        return (data[idx] + data[idx + 1] + data[idx + 2]) / 3;
+      }
+
+      // Collect all lit (non-black) pixels
+      const litPixels = [];
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (bright(x, y) > 40) litPixels.push({ x, y });
+        }
+      }
+
+      if (litPixels.length < 50) return null;
+
+      // Bounding box
+      let minX = w, maxX = 0, minY = h, maxY = 0;
+      for (const p of litPixels) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
+
+      const bw = maxX - minX + 1;
+      const bh = maxY - minY + 1;
+      const aspect = bw / bh;
+      const totalLit = litPixels.length;
+
+      // ---- ROW WIDTH PROFILE ----
+      // For each row, measure left-to-right extent of lit pixels (0..1 of bw)
+      const rowWidths = [];
+      for (let y = minY; y <= maxY; y++) {
+        let left = maxX + 1, right = minX - 1;
+        for (let x = minX; x <= maxX; x++) {
+          if (bright(x, y) > 40) {
+            if (x < left) left = x;
+            if (x > right) right = x;
+          }
+        }
+        rowWidths.push(left <= right ? (right - left + 1) / bw : 0);
+      }
+
+      // Divide into thirds for profile analysis
+      const th = Math.floor(bh / 3);
+      const topRows = rowWidths.slice(0, th);
+      const midRows = rowWidths.slice(th, 2 * th);
+      const botRows = rowWidths.slice(2 * th);
+      const avgTop = topRows.reduce((a, b) => a + b, 0) / (topRows.length || 1);
+      const avgMid = midRows.reduce((a, b) => a + b, 0) / (midRows.length || 1);
+      const avgBot = botRows.reduce((a, b) => a + b, 0) / (botRows.length || 1);
+      const minMid = midRows.length > 0 ? Math.min(...midRows) : 0;
+
+      // KEY FEATURE: wide-narrow-wide = two stacked loops (digit 8)
+      const is8Pattern = (avgTop > avgMid + 0.12) && (avgBot > avgMid + 0.12) && (minMid < 0.60);
+
+      // ---- ZONE DENSITY (3x3 grid) ----
+      const zones = Array(9).fill(0);
+      for (const p of litPixels) {
+        const zx = Math.min(2, Math.floor(((p.x - minX) / bw) * 3));
+        const zy = Math.min(2, Math.floor(((p.y - minY) / bh) * 3));
+        zones[zy * 3 + zx]++;
+      }
+      const zn = zones.map(v => v / totalLit);
+      // zn[0]=TL zn[1]=TC zn[2]=TR
+      // zn[3]=ML zn[4]=MC zn[5]=MR
+      // zn[6]=BL zn[7]=BC zn[8]=BR
+
+      const leftDensity   = zn[0] + zn[3] + zn[6];
+      const rightDensity  = zn[2] + zn[5] + zn[8];
+      const topDensity    = zn[0] + zn[1] + zn[2];
+      const botDensity    = zn[6] + zn[7] + zn[8];
+      const midDensity    = zn[3] + zn[4] + zn[5];
+      const centerDensity = zn[4];
+
+      const leftHeavy   = leftDensity  > rightDensity + 0.09;
+      const rightHeavy  = rightDensity > leftDensity  + 0.09;
+      const topHeavy    = topDensity   > botDensity   + 0.09;
+      const botHeavy    = botDensity   > topDensity   + 0.09;
+      const lrSymmetric = Math.abs(leftDensity - rightDensity) < 0.08;
+
+      // ---- HOLE DETECTION ----
+      // Sample darkness fraction inside a region's center
+      function checkHole(ry1, ry2, rx1, rx2) {
+        const hcx = Math.floor((rx1 + rx2) / 2);
+        const hcy = Math.floor((ry1 + ry2) / 2);
+        const hr = Math.max(4, Math.floor(Math.min(rx2 - rx1, ry2 - ry1) * 0.22));
+        let dark = 0, total = 0;
+        for (let dy = -hr; dy <= hr; dy++) {
+          for (let dx = -hr; dx <= hr; dx++) {
+            const px = hcx + dx, py = hcy + dy;
+            if (px >= 0 && px < w && py >= 0 && py < h) {
+              if (bright(px, py) < 30) dark++;
+              total++;
+            }
+          }
+        }
+        return total > 0 ? dark / total : 0;
+      }
+
+      // Global center hole (for 0)
+      const holeFraction = checkHole(minY, maxY, minX, maxX);
+      // Top-loop hole — upper 45% of digit (for 8's top loop, 9's loop, 0)
+      const topHole = checkHole(minY, minY + Math.floor(bh * 0.45), minX, maxX);
+      // Bottom-loop hole — lower 45% of digit (for 8's bottom loop)
+      const botHole = checkHole(minY + Math.floor(bh * 0.55), maxY, minX, maxX);
+
+      // ---- SCORING TABLE ----
+      const scores = new Array(10).fill(0);
+
+      // 0: single oval loop, large center hole, symmetric, no pinch
+      scores[0] += holeFraction > 0.40 ? 4 : holeFraction > 0.25 ? 2 : 0;
+      scores[0] += (aspect > 0.45 && aspect < 1.0) ? 1 : 0;
+      scores[0] += lrSymmetric ? 1 : 0;
+      scores[0] += (leftDensity > 0.2 && rightDensity > 0.2) ? 1 : 0;
+      scores[0] += (topDensity > 0.15 && botDensity > 0.15) ? 1 : 0;
+      scores[0] -= is8Pattern ? 3 : 0; // 0 has no double-loop pinch
+      scores[0] -= centerDensity > 0.15 ? 2 : 0;
+
+      // 1: very narrow stroke
+      scores[1] += aspect < 0.30 ? 3 : aspect < 0.45 ? 1 : -1;
+      scores[1] += (zn[1] + zn[4] + zn[7]) > 0.4 ? 1 : 0;
+      scores[1] -= (leftDensity > 0.25 && rightDensity > 0.25) ? 2 : 0;
+
+      // 2: S-shape, top-right → bottom-left
+      scores[2] += (zn[2] > 0.07 && zn[6] > 0.05) ? 2 : 0;
+      scores[2] += (topDensity > 0.18 && botDensity > 0.18) ? 1 : 0;
+      scores[2] += holeFraction < 0.15 ? 1 : 0;
+      scores[2] += aspect > 0.5 ? 1 : 0;
+      scores[2] -= rightHeavy ? 2 : 0;
+      scores[2] -= is8Pattern ? 3 : 0;
+
+      // 3: right-heavy bumps
+      scores[3] += rightHeavy ? 3 : 0;
+      scores[3] += (zn[5] > 0.1) ? 1 : 0;
+      scores[3] += (topDensity > 0.15 && botDensity > 0.15) ? 1 : 0;
+      scores[3] += holeFraction < 0.2 ? 1 : 0;
+      scores[3] -= leftHeavy ? 3 : 0;
+      scores[3] -= is8Pattern ? 2 : 0;
+
+      // 4: horizontal bar in middle, NO closed loops at all
+      scores[4] += (midDensity > 0.30) ? 2 : (midDensity > 0.22) ? 1 : 0;
+      scores[4] += (zn[3] > 0.06 && zn[5] > 0.06) ? 1 : 0;
+      scores[4] += (zn[0] > 0.04 || zn[3] > 0.08) ? 1 : 0; // left arm
+      scores[4] -= is8Pattern ? 6 : 0; // STRONGEST penalty: 4 never has double-loop
+      scores[4] -= lrSymmetric ? 1 : 0;
+      scores[4] -= (topHole > 0.22 || botHole > 0.22) ? 4 : 0; // 4 has no loops
+      scores[4] -= holeFraction > 0.20 ? 2 : 0;
+
+      // 5: top bar + left middle + bottom curve right
+      scores[5] += (topDensity > 0.18 && zn[0] > 0.04) ? 1 : 0;
+      scores[5] += (zn[3] > 0.07) ? 1 : 0;
+      scores[5] += botHeavy ? 1 : 0;
+      scores[5] += holeFraction < 0.15 ? 1 : 0;
+      scores[5] -= rightHeavy ? 1 : 0;
+      scores[5] -= is8Pattern ? 2 : 0;
+
+      // 6: left stroke + closed bottom loop, open top
+      scores[6] += leftHeavy ? 1 : 0;
+      scores[6] += (botDensity > topDensity + 0.05) ? 1 : 0;
+      scores[6] += (botHole > 0.20) ? 2 : 0;
+      scores[6] += (topHole < 0.15) ? 1 : 0; // top is NOT a loop
+      scores[6] += (zn[6] > 0.07 && zn[8] > 0.07) ? 1 : 0;
+      scores[6] -= is8Pattern ? 1 : 0;
+
+      // 7: wide top bar, diagonal stroke down
+      scores[7] += topHeavy ? 2 : 0;
+      scores[7] += (zn[0] > 0.05 && zn[2] > 0.05) ? 1 : 0;
+      scores[7] += (zn[8] > 0.05 || zn[7] > 0.05 || zn[6] > 0.05) ? 1 : 0;
+      scores[7] += holeFraction < 0.10 ? 1 : 0;
+      scores[7] -= is8Pattern ? 2 : 0;
+      scores[7] -= (leftDensity > 0.25 && rightDensity > 0.25) ? 1 : 0;
+
+      // 8: TWO loops = wide-narrow-wide + BOTH top and bottom loops hollow
+      scores[8] += is8Pattern ? 6 : 0;       // strongest single feature
+      scores[8] += (topHole > 0.20) ? 2 : 0; // top loop is hollow
+      scores[8] += (botHole > 0.20) ? 2 : 0; // bottom loop is hollow
+      scores[8] += lrSymmetric ? 1 : 0;
+      scores[8] += (leftDensity > 0.20 && rightDensity > 0.20) ? 1 : 0;
+      scores[8] += (topDensity > 0.15 && botDensity > 0.15) ? 1 : 0;
+
+      // 9: top loop + tail going down, NO bottom loop
+      scores[9] += (topHole > 0.20) ? 2 : 0;
+      scores[9] += (topDensity > botDensity + 0.05) ? 1 : 0;
+      scores[9] += (rightDensity > 0.18) ? 1 : 0;
+      scores[9] += (botHole < 0.15) ? 1 : 0; // no bottom loop
+      scores[9] += (zn[8] > 0.05 || zn[5] > 0.07) ? 1 : 0;
+      scores[9] -= is8Pattern ? 2 : 0;
+
+      // Pick highest score
+      let bestDigit = 0;
+      let bestScore = scores[0];
+      for (let i = 1; i < 10; i++) {
+        if (scores[i] > bestScore) {
+          bestScore = scores[i];
+          bestDigit = i;
+        }
+      }
+
+      return bestDigit;
+    }
+
+    // ===== CHECK ANGKA =====
+    async function checkAngka() {
+      if (!hasDrawn) {
+        showToast('✏️ Tulis angka dulu ya!', 'info');
+        return;
+      }
+      if (currentChallenge === null) {
+        showToast('🎯 Pilih tantangan angka dulu!', 'info');
+        return;
+      }
+
+      const ring = document.getElementById('loadingRing');
+      ring.style.display = 'block';
+
+      setTimeout(() => {
+        ring.style.display = 'none';
+
+        // Detect based on what was actually drawn
+        const detected = analyzeDrawing();
+        if (detected === null) {
+          showToast('✏️ Coba tulis lagi ya!', 'info');
+          return;
+        }
+
+        document.getElementById('resultNum').textContent = detected;
+        showNumberImage(detected);
+        playSound('sounds/Indonesia/' + detected + '.mp3');
+
+        // Compare detected digit with the challenge
+        scoreTotal++;
+        document.getElementById('scoreTotal').textContent = scoreTotal;
+
+        if (detected === currentChallenge) {
+          scoreCorrect++;
+          document.getElementById('scoreCorrect').textContent = scoreCorrect;
+          setVerdict('correct', '🎉 Hebat! Kamu benar!');
+          showToast('🎊 Angka ' + NUM_NAMES_ID[detected] + '! Bagus sekali!', 'correct');
+          triggerConfetti();
+        } else {
+          scoreWrong++;
+          document.getElementById('scoreWrong').textContent = scoreWrong;
+          setVerdict('wrong', '❌ Kurang tepat, coba lagi!');
+          showToast('😊 Kamu tulis ' + NUM_NAMES_ID[detected] + ', harusnya ' + NUM_NAMES_ID[currentChallenge] + '. Coba lagi!', 'wrong');
+        }
+      }, 700);
+    }
+
+    let scoreTotal = 0;
+
+    function showNumberImage(n) {
+      const img = new Image();
+      img.onload = function () {
+        ctxResult.clearRect(0, 0, resultCanvas.width, resultCanvas.height);
+        ctxResult.fillStyle = '#e8f9f8';
+        ctxResult.fillRect(0, 0, resultCanvas.width, resultCanvas.height);
+        const dw = 120, dh = 120;
+        const dx = (resultCanvas.width - dw) / 2;
+        const dy = (resultCanvas.height - dh) / 2;
+        ctxResult.drawImage(img, dx, dy, dw, dh);
+      };
+      img.src = 'angka/' + n + '.png';
+    }
+
+    function setVerdict(type, msg) {
+      const box = document.getElementById('verdictBox');
+      box.className = 'verdict-box ' + type;
+      box.textContent = msg;
+    }
+
+    // ===== SOUND =====
+    function playSound(src) {
+      const wave = document.getElementById('soundWave');
+      wave.classList.add('playing');
+      const sound = new Howl({
+        src: [src],
+        onend: () => wave.classList.remove('playing'),
+        onloaderror: () => { wave.classList.remove('playing'); console.warn('Audio not found:', src); }
+      });
+      sound.play();
+    }
+
+    // ===== NUMBERS GRID =====
+    const grid = document.getElementById('numbersGrid');
+    NUMBERS.forEach((num, i) => {
+      const chip = document.createElement('div');
+      chip.className = 'num-chip';
+      chip.innerHTML = num + '<span class="chip-label">' + NUM_NAMES_ID[i] + '</span>';
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.num-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        document.getElementById('resultNum').textContent = num;
+        showNumberImage(parseInt(num));
+        playSound('sounds/Indonesia/' + num + '.mp3');
+      });
+      grid.appendChild(chip);
+    });
+
+    // ===== TOAST =====
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast-feedback show ' + type;
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ===== CONFETTI =====
+    function triggerConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#4ECDC4', '#FFD93D', '#FF6B9D', '#FF6B35', '#9B59B6', '#6BCB77'];
+      const particles = Array.from({ length: 80 }, () => ({
+        x: Math.random() * canvas.width, y: -20,
+        r: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4, vy: Math.random() * 4 + 3,
+        rot: Math.random() * 360, rotV: (Math.random() - 0.5) * 6
+      }));
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          ctx.save(); ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r);
+          ctx.restore();
+          p.x += p.vx; p.y += p.vy; p.rot += p.rotV;
+        });
+        frame++;
+        if (frame < 80) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    // Start with random challenge
+    window.addEventListener('load', () => nextChallenge());
+  </script>
+
+</body>
+
+</html>

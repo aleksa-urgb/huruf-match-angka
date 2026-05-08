@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Huruf & Angka 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.16.0/font/bootstrap-icons.css"/>
+  <style>
+    :root {
+      --yellow: #FFD93D;
+      --orange: #FF6B35;
+      --pink: #FF6B9D;
+      --blue: #4ECDC4;
+      --purple: #9B59B6;
+      --green: #6BCB77;
+      --light: #FFF9F0;
+      --dark: #2D2D2D;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background stars/bubbles */
+    .bg-bubbles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.12;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) scale(0.8); opacity: 0; }
+      10%  { opacity: 0.12; }
+      90%  { opacity: 0.12; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Header */
+    .site-header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 40px 20px 20px;
+    }
+    .site-logo {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      color: var(--dark);
+      letter-spacing: 1px;
+      line-height: 1.1;
+      text-shadow: 4px 4px 0px rgba(0,0,0,0.08);
+    }
+    .site-logo span.a { color: var(--orange); }
+    .site-logo span.b { color: var(--blue); }
+    .site-logo span.c { color: var(--pink); }
+    .site-logo span.d { color: var(--purple); }
+    .site-logo span.e { color: var(--green); }
+    .site-tagline {
+      font-size: 1.1rem;
+      color: #777;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Star decorations */
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 1.5rem;
+    }
+
+    /* Main card area */
+    .menu-section {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 30px 20px 60px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 28px;
+      width: clamp(260px, 38vw, 340px);
+      padding: 36px 28px 32px;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s ease;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+      border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      right: 0; height: 8px;
+      border-radius: 28px 28px 0 0;
+    }
+    .menu-card.huruf::before { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+    .menu-card.angka::before { background: linear-gradient(90deg, var(--blue), var(--purple)); }
+
+    .menu-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+    .menu-card.huruf:hover { border-color: var(--orange); }
+    .menu-card.angka:hover { border-color: var(--blue); }
+
+    .card-emoji {
+      font-size: 5rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .menu-card:nth-child(2) .card-emoji { animation-delay: 0.5s; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .card-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .menu-card.huruf .card-title { color: var(--orange); }
+    .menu-card.angka .card-title { color: var(--blue); }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: #888;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .card-letters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+    .letter-chip {
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.95rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .menu-card.huruf .letter-chip { background: #FFF0E6; color: var(--orange); }
+    .menu-card.angka .letter-chip { background: #E6F9F8; color: var(--blue); }
+
+    .card-btn {
+      display: inline-block;
+      padding: 13px 36px;
+      border-radius: 50px;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      border: none;
+      cursor: pointer;
+      transition: filter 0.2s, transform 0.2s;
+      text-decoration: none;
+      color: white;
+    }
+    .menu-card.huruf .card-btn { background: linear-gradient(135deg, var(--orange), var(--pink)); }
+    .menu-card.angka .card-btn { background: linear-gradient(135deg, var(--blue), var(--purple)); }
+    .card-btn:hover { filter: brightness(1.1); transform: scale(1.04); color: white; }
+
+    /* Bottom wave decoration */
+    .wave-footer {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 70px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Fun floating icons */
+    .float-icons {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .fi {
+      position: absolute;
+      font-size: 2.2rem;
+      animation: floatSide 12s ease-in-out infinite;
+      opacity: 0.18;
+    }
+    @keyframes floatSide {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Animated bubbles background -->
+<div class="bg-bubbles" id="bubbles"></div>
+
+<!-- Floating decorative icons -->
+<div class="float-icons">
+  <span class="fi" style="left:5%;top:15%;animation-delay:0s;">🌟</span>
+  <span class="fi" style="left:90%;top:20%;animation-delay:1s;">🎈</span>
+  <span class="fi" style="left:8%;top:60%;animation-delay:2s;">🌈</span>
+  <span class="fi" style="left:88%;top:65%;animation-delay:3s;">🎉</span>
+  <span class="fi" style="left:50%;top:5%;animation-delay:1.5s;">⭐</span>
+  <span class="fi" style="left:20%;top:85%;animation-delay:0.5s;">🎊</span>
+  <span class="fi" style="left:75%;top:85%;animation-delay:2.5s;">🌻</span>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="stars-row">⭐ 🌟 ✨ 🌟 ⭐</div>
+  <div class="site-logo">
+    <span class="a">B</span><span class="b">e</span><span class="c">l</span><span class="d">a</span><span class="e">j</span><span class="a">a</span><span class="b">r</span>
+    &nbsp;
+    <span class="c">Y</span><span class="d">u</span><span class="e">k</span><span class="a">!</span>
+  </div>
+  <p class="site-tagline">🎓 Media Belajar Huruf & Angka untuk Anak Usia Dini 🎓</p>
+  <div class="stars-row">🌸 🦋 🌸 🦋 🌸</div>
+</header>
+
+<!-- Menu Cards -->
+<section class="menu-section">
+
+  <!-- Card Huruf -->
+  <a href="huruf.html" class="menu-card huruf">
+    <span class="card-emoji">🔤</span>
+    <div class="card-title">Huruf A–Z</div>
+    <p class="card-desc">Tulis huruf dan kenali<br>dengan suara yang menyenangkan!</p>
+    <div class="card-letters">
+      <span class="letter-chip">A</span>
+      <span class="letter-chip">B</span>
+      <span class="letter-chip">C</span>
+      <span class="letter-chip">D</span>
+      <span class="letter-chip">E</span>
+      <span class="letter-chip">F</span>
+      <span class="letter-chip">G</span>
+      <span class="letter-chip">H</span>
+      <span class="letter-chip">...</span>
+      <span class="letter-chip">Z</span>
+    </div>
+    <span class="card-btn">Mulai Belajar →</span>
+  </a>
+
+  <!-- Card Angka -->
+  <a href="angka.html" class="menu-card angka">
+    <span class="card-emoji">🔢</span>
+    <div class="card-title">Angka 0–9</div>
+    <p class="card-desc">Tulis angka dan dengarkan<br>cara membacanya dengan benar!</p>
+    <div class="card-letters">
+      <span class="letter-chip">0</span>
+      <span class="letter-chip">1</span>
+      <span class="letter-chip">2</span>
+      <span class="letter-chip">3</span>
+      <span class="letter-chip">4</span>
+      <span class="letter-chip">5</span>
+      <span class="letter-chip">6</span>
+      <span class="letter-chip">7</span>
+      <span class="letter-chip">8</span>
+      <span class="letter-chip">9</span>
+    </div>
+    <span class="card-btn">Mulai Belajar →</span>
+  </a>
+
+</section>
+
+<!-- Bottom wave -->
+<svg class="wave-footer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 70">
+  <path fill="#FFD93D" fill-opacity="0.3" d="M0,40 C360,80 1080,0 1440,40 L1440,70 L0,70 Z"/>
+</svg>
+
+<script>
+// Generate animated bubbles
+const bubbleColors = ['#FFD93D','#FF6B35','#FF6B9D','#4ECDC4','#9B59B6','#6BCB77'];
+const container = document.getElementById('bubbles');
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = Math.random() * 80 + 30;
+  b.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    background:${bubbleColors[i % bubbleColors.length]};
+    animation-duration:${Math.random()*12+8}s;
+    animation-delay:${Math.random()*10}s;
+  `;
+  container.appendChild(b);
+}
+</script>
+
+</body>
+</html>
